@@ -7,6 +7,13 @@ datasource db{
   url=env("DATABASE_URL")
 }
 
+enum StockMovementType{
+  STOCK_IN
+  STOCK_OUT
+  ADJUSTMENT_IN
+  ADJUSTMENT_OUT
+}
+
 model Product {
   id    String @id @default(uuid())
   name  String
@@ -17,4 +24,16 @@ model Product {
   reorderLevel    Int @default(5)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+  StockMovements  StockMovement[]
+}
+
+model StockMovement{
+  id  String  @id @default(uuid())
+  productId  String
+  type  StockMovementType
+  quantity  Int
+  note String?
+  CreatedAt  DateTime  @default(now())
+
+  product Product @relation(fields:[productId], references:[id],onDelete:Restrict)
 }

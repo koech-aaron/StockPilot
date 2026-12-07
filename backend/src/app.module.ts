@@ -5,6 +5,7 @@ import { AppService } from './app.service';
 import { ProductsModule } from './products/products.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { ConfigModule } from '@nestjs/config';
+import { InventoryModule } from './inventory/inventory.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -21,6 +22,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     ProductsModule,
     PrismaModule,
     ConfigModule.forRoot({isGlobal:true,}),
+    InventoryModule,
   ],
   controllers: [AppController],
   providers: [AppService],

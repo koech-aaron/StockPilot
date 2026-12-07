@@ -1,13 +1,13 @@
 generator client {
-  provider="prisma-client-js"
+  provider = "prisma-client-js"
 }
 
-datasource db{
-  provider="postgresql"
-  url=env("DATABASE_URL")
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
-enum StockMovementType{
+enum StockMovementType {
   STOCK_IN
   STOCK_OUT
   ADJUSTMENT_IN
@@ -15,25 +15,35 @@ enum StockMovementType{
 }
 
 model Product {
-  id    String @id @default(uuid())
-  name  String
-  sku   String  @unique
-  description  String?
-  price    Decimal    @db.Decimal(10,2)
-  quantity  Int @default(0)
-  reorderLevel    Int @default(5)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
-  StockMovements  StockMovement[]
+  id             String          @id @default(uuid())
+  name           String
+  sku            String          @unique
+  description    String?
+  price          Decimal         @db.Decimal(10, 2)
+  quantity       Int             @default(0)
+  reorderLevel   Int             @default(5)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  StockMovements StockMovement[]
 }
 
-model StockMovement{
-  id  String  @id @default(uuid())
-  productId  String
-  type  StockMovementType
+model StockMovement {
+  id        String            @id @default(uuid())
+  productId String
+  type      StockMovementType
   quantity  Int
-  note String?
-  CreatedAt  DateTime  @default(now())
+  note      String?
+  CreatedAt DateTime          @default(now())
 
-  product Product @relation(fields:[productId], references:[id],onDelete:Restrict)
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+}
+
+model Supplier {
+  id        String   @id @default(uuid())
+  name      String
+  email     String?  @unique
+  phone     String?
+  address   String?
+  CreatedAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

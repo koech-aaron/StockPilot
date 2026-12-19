@@ -4,6 +4,7 @@ import {
     IsOptional,
     IsEmail,
     MaxLength,
+    Matches,
 } from 'class-validator'
 
 export class CreateSupplierDto{
@@ -20,6 +21,9 @@ export class CreateSupplierDto{
     @IsOptional()
     @IsString()
     @MaxLength(20)
+    @Matches(/^[+0-9\s()-]+$/,{
+        message:'Phone number contains invalid characters',
+    })
     phone?:string;
 
     @IsOptional()

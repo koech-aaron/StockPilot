@@ -1,0 +1,132 @@
+.product-details{
+    width:100%;
+    max-width:1200px;
+    margin:0 auto;
+    padding:24px;
+    box-sizing: border-box;
+    color:#1f2937;
+}
+
+.product-details button{
+    padding:10px 16px;
+    border:none;
+    border-radius: 6px;
+    background: #2563eb;
+    color:white;
+    cursor: pointer;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+.product-details button:hover{
+    background: #1d4ed8;
+}
+.product-details>h1{
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+.product-details>p{
+    color:#6b7280;
+    margin-bottom: 28px;
+}
+
+/*Product overview cards*/
+.product-overview{
+    display: grid;
+    grid-template-columns: repeat(auto-fit), minmax(180px, 1fr);
+    gap:18px;
+    margin:24px 0 36px;
+}
+.product-overview>div{
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding:20px;
+    min-width: 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+.product-overview h3{
+    color:#6b7280;
+    font-weight: 600;
+    font-size: 21px;
+    margin:0 0 12px;
+}
+.product-overview p{
+    color:#111827;
+    font-size: 21px;
+    font-weight: 700;
+    margin:0;
+    overflow-wrap: anywhere;
+}
+
+/*History sections*/
+.product-details section{
+    margin-top: 32px;
+    margin-bottom: 36px;
+    background: #ffffff;
+    border:1px solid #e5e7eb;
+    border-radius: 10px;
+    padding:22px;
+    overflow-x: auto;
+}
+.product-details section h2{
+    font-size: 19px;
+    margin:0 0 20px;
+    color:#111827;
+}
+
+/*History tables*/
+.product-details table{
+    width:100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+.product-details th,
+.product-details td{
+    padding:14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+.product-details th{
+    background: #f3f4f6;
+    color:#374151;
+    font-size: 13px;
+    font-weight: 700;
+}
+.product-details td{
+    color:#4b5563;
+    font-size: 14px;
+}
+.product-details tbody tr:hover{
+    background: #f9fafb;
+}
+.product-details tbody tr:last-child td{
+    border-bottom: none;
+}
+
+/*Smaller Screens*/
+@media (max-width:768px){
+    .product-details{
+        padding:16px;
+    }
+    .product-details>h1{
+        font-size: 23px;
+    }
+    .product-details section{
+        padding:16px;
+    }
+    .product-overview{
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap:12px;
+    }
+    .product-overview>div{
+        padding:15px;
+    }
+}
+
+@media (max-width:420px){
+        .product-overview{
+            grid-template-columns: 1fr;
+        }
+    }

@@ -4,6 +4,7 @@ import {
     IsString,
     Min,
     MaxLength,
+    IsNotEmpty,
 } from 'class-validator'
 
 export class StockOutDto{
@@ -13,6 +14,7 @@ export class StockOutDto{
 
     @IsOptional()
     @IsString()
+    @IsNotEmpty()
     @MaxLength(255)
     note?:string;
 }

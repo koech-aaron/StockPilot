@@ -4,12 +4,16 @@ import { StockInDto } from './dto/stock-in.dto';
 import { StockOutDto } from './dto/stock-out.dto';
 import {StockMovementType} from '@prisma/client';
 import type{Product} from '@prisma/client';
+import { getPagination, createPaginatedResponse } from '../common/pagination/pagination.util';
+import { AuditService } from '../audit/audit.service';
 
 @Injectable()
 export class InventoryService {
-    constructor(private readonly prisma:PrismaService){}
+    constructor(private readonly prisma:PrismaService,
+      private readonly auditService:AuditService
+    ){}
 
-    async stockIn(productId:string, dto:StockInDto){
+    async stockIn(productId:string, dto:StockInDto, userId:string){
         const product= await this.prisma.product.findUnique({
             where:{id:productId},
         });
@@ -17,7 +21,7 @@ export class InventoryService {
         if (!product){
             throw new NotFoundException('Product not found');
         }
-        return this.prisma.$transaction(async(tx)=>{
+        const result= await this.prisma.$transaction(async(tx)=>{
             const updatedProduct= await tx.product.update({
                 where:{id:productId},
                 data:{quantity:{increment:dto.quantity},},
@@ -38,11 +42,22 @@ export class InventoryService {
                 movement,
             };
         });
+        await this.auditService.createLog({
+          userId,
+          action:'STOCK_IN',
+          entity:'Product',
+          entityId:productId,
+          details:{
+            quantity:dto.quantity,
+            note:dto.note,
+          },
+        });
+        return result;
     }
 
-    
+
 // Remove stock from inventory
-async stockOut(productId: string, dto: StockOutDto) {
+async stockOut(productId: string, dto: StockOutDto, userId:string) {
   const product = await this.prisma.product.findUnique({
     where: { id: productId },
   });
@@ -51,7 +66,7 @@ async stockOut(productId: string, dto: StockOutDto) {
     throw new NotFoundException('Product not found');
   }
 
-  return this.prisma.$transaction(async (tx) => {
+  const result=await this.prisma.$transaction(async (tx) => {
     // Only deduct stock if enough quantity is available
     const result = await tx.product.updateMany({
       where: {
@@ -92,21 +107,47 @@ async stockOut(productId: string, dto: StockOutDto) {
       movement,
     };
   });
+   await this.auditService.createLog({
+          userId,
+          action:'STOCK_OUT',
+          entity:'Product',
+          entityId:productId,
+          details:{
+            quantity:dto.quantity,
+            note:dto.note,
+          },
+        });
+        return result;
 }
 
 
-    async getStockHistory(productId:string){
+    async getStockHistory(productId:string, page='1',limit='10'){
         const product=await this.prisma.product.findUnique({
-            where:{id:productId},
-        });
+          where:{id:productId},
 
-        if (!product) {
-            throw new NotFoundException('Product not found');
-        }
-        return this.prisma.stockMovement.findMany({
-            where:{productId},
-            orderBy:{CreatedAt:'desc',},
         });
+        if (!product) {
+          throw new NotFoundException('Product not found');
+        }
+        const pagination= getPagination(page,limit);
+        const [movements, total]= await Promise.all([
+          this.prisma.stockMovement.findMany({
+            where:{productId},
+            skip:pagination.skip,
+            take:pagination.limit,
+            orderBy:{CreatedAt:'desc'},
+            include:{product:true},
+          }),
+          this.prisma.stockMovement.count({
+            where:{productId},
+          }),
+        ]);
+        return createPaginatedResponse(
+          movements,
+          total,
+          pagination.page,
+          pagination.limit,
+        );
     }
 
     async getLowStockProducts(){

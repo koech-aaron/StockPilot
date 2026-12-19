@@ -20,10 +20,11 @@ export class UpdateProductDto{
      @IsString()
     @IsNotEmpty()
     @MaxLength(100)
-    sku:string;
+    sku?:string;
 
     @IsOptional()
     @IsString()
+    @MaxLength(500)
     description?:string;
 
     @IsOptional()

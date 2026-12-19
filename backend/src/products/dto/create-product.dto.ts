@@ -22,6 +22,7 @@ export class CreateProductDto{
 
     @IsOptional()
     @IsString()
+    @MaxLength(500)
     description?:string;
 
     @Type(()=>Number)

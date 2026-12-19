@@ -6,6 +6,11 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
   });
+  app.enableCors({
+    origin:'http://localhost:5173',
+    methods:['GET','POST','PUT','PATCH','DELETE'],
+    credentials:true,
+  });
 
   app.useGlobalPipes(
     new ValidationPipe({

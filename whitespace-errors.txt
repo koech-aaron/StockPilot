@@ -1,0 +1,9 @@
+whitespace-errors.txt:2: trailing whitespace.
+whitespace-errors.txt:4: trailing whitespace.
+whitespace-errors.txt:6: trailing whitespace.
+whitespace-errors.txt:8: trailing whitespace.
+whitespace-errors.txt:10: trailing whitespace.
+whitespace-errors.txt:12: trailing whitespace.
+whitespace-errors.txt:14: trailing whitespace.
+whitespace-errors.txt:16: trailing whitespace.
+whitespace-errors.txt:18: trailing whitespace.
